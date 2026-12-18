@@ -49,7 +49,38 @@
 </div>
 <div id="grid">
 </div>
+
+<aside id="localizacao" aria-label="Localização fictícia">
+  <div class="address">
+    <small>✦ &nbsp; ENDEREÇO FICTÍCIO</small>
+    <h2>Nossa loja</h2>
+    <address>Alameda das Cerejas, 120<br>Jardim das Sedas · Teresina, PI</address>
+    <button onclick="chat('visita')">Simular uma visita</button>
+  </div>
+  <div class="map">
+    <svg viewBox="0 0 500 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="500" height="260" fill="#f1d9d3"/>
+      <path fill="#d6d9b8" d="M0 100L102 70L140 183L0 220ZM325 30L467 9L486 62L349 89Z"/>
+      <path d="M425 -30Q328 70 482 150T470 310" stroke="#aacdd1" stroke-width="28"/>
+      <g stroke="#fffbf2" stroke-width="11">
+        <path d="M-10 101L510 -10M0 217L508 53M31 -10L140 280M164 -20L253 285M311 -10L393 280M-10 263L495 130M266 0L295 118M132 100L175 269M17 155L172 114"/>
+        <path stroke-width="19" d="M-10 24L510 233"/>
+      </g>
+      <path fill="#84091b" d="M250 131C240 116 218 98 218 76A32 32 0 0 1 282 76C282 98 260 116 250 131"/>
+      <circle fill="#fffbf2" cx="250" cy="76" r="12"/>
+      <rect x="165" y="136" width="170" height="42" rx="21" fill="#fffbf2"/>
+      <text x="250" y="164" text-anchor="middle" fill="#80091b" font-family="Georgia" font-size="23" font-style="italic" font-weight="bold">Erika Amaral</text>
+    </svg>
+    <small>Mapa ilustrativo</small>
+  </div>
+</aside>
 </main>
+<button class="whats" onclick="chat()" aria-label="WhatsApp da loja · simulação" aria-haspopup="dialog">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path stroke-width="2.2" d="M5 23A13 13 0 1 1 10 27L3 29Z"/>
+    <path stroke="none" fill="currentColor" d="M11 9Q9 10 9 13C9 17 16 24 21 23Q24 22 24 19L20 17Q19 17 18 19Q14 17 13 14L14.6 12.5L13 9Z"/>
+  </svg>
+</button>
 <footer>Erika Amaral</footer>
 <dialog>
 <div class="row">

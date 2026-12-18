@@ -110,3 +110,22 @@ nav svg,nav:before,nav:after{display:none}
 .like svg{width:18px}
 }
 
+
+#localizacao{margin:52px auto 0;display:grid;grid-template-columns:1fr 1.3fr;border-radius:26px;overflow:hidden;border:1px solid var(--red)}
+.address{padding:clamp(25px,3.4vw,58px);color:var(--milk);background:repeating-linear-gradient(90deg,#790717 0 23px,#85091d 23px 46px)}
+.address small{letter-spacing:.14em;font-size:12px}
+.address h2{font-size:clamp(39px,4vw,64px);letter-spacing:-.05em;margin:12px 0}
+address{font-style:normal;line-height:1.55}
+.address button{background:var(--milk);color:var(--red);padding:13px 21px;border-radius:30px;margin-top:22px;font-weight:bold}
+.map{position:relative;min-height:230px}
+.map svg{position:absolute;inset:0;width:100%;height:100%;stroke:none}
+.map small{position:absolute;bottom:12px;left:12px;background:var(--milk);padding:5px 10px;border-radius:16px}
+.whats{position:fixed;right:clamp(14px,2vw,32px);bottom:calc(20px + env(safe-area-inset-bottom));width:58px;height:58px;border:2px solid var(--milk);background:#087954;color:white;border-radius:50%;box-shadow:0 5px 16px #35151538;animation:floatWA 3s ease-in-out infinite;z-index:5}
+.whats svg{width:35px;height:35px}
+.whats:hover,.whats:focus-visible{animation-play-state:paused;color:white;background:#065842}
+@keyframes floatWA{50%{transform:translateY(-7px);box-shadow:0 7px 18px #35151538,0 0 0 6px #08795420}}
+.demo{font-size:14px;line-height:1.5;margin-bottom:16px}
+.bubble{padding:14px;border-radius:16px 16px 16px 2px;background:#f4e5df;margin:10px 15px 10px 0;white-space:pre-line}
+.mine{margin:10px 0 10px 15px;border-radius:16px 16px 2px;background:#ddf3e8;color:#16533e}
+@media(max-width:700px){#localizacao{grid-template-columns:1fr;margin-top:34px}.whats{width:50px;height:50px}.whats svg{width:30px;height:30px}footer:after{margin-top:65px}}
+@media(prefers-reduced-motion:reduce){.whats{animation:none}html{scroll-behavior:auto}}

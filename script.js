@@ -12,7 +12,7 @@ $('#status').innerHTML=i<0?'':'<button onclick="filterBy(-1)">Ver todas as peça
 $('#grid').innerHTML=(i<0?ids:[i]).map(j=>`<article><button class="product" onclick="product(${j})">${photo(j)}${names[j]}<span class="price">${money(prices[j])}</span></button><button class="like ${fav.includes(j)?'liked':''}" aria-label="Favoritar ${names[j]}" aria-pressed="${fav.includes(j)}" onclick="like(${j})">${icon('heart')}</button></article>`).join('')}
 function like(i){fav=fav.includes(i)?fav.filter(j=>i!==j):[...fav,i];save();filterBy(active)}
 function show(title,html){$('h2').textContent=title;body.innerHTML=html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
-function menu(){show('Menu',['Todas as peças',...cats].map((c,i)=>`<button class="item" onclick="filterBy(${i-1});dlg.close();$('#catalogo').scrollIntoView()">${c}</button>`).join('')+'<button class="item" onclick="favorites()">Favoritos</button><button class="item" onclick="bag()">Sacola</button>')}
+function menu(){show('Menu',['Todas as peças',...cats].map((c,i)=>`<button class="item" onclick="filterBy(${i-1});dlg.close();$('#catalogo').scrollIntoView()">${c}</button>`).join('')+'<button class="item" onclick="dlg.close();document.getElementById(&quot;localizacao&quot;).scrollIntoView()">Localização</button><button class="item" onclick="chat()">WhatsApp</button><button class="item" onclick="favorites()">Favoritos</button><button class="item" onclick="bag()">Sacola</button>')}
 function list(arr){return arr.map(i=>`<button class="item" onclick="product(${i})">${photo(i)}<span>${names[i]}<br>${money(prices[i])}</span></button>`).join('')}
 function favorites(){show('Favoritos',list(fav)||'Toque no coração de uma peça para guardá-la aqui.')}
 const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
@@ -23,7 +23,32 @@ function add(i){let s=body.querySelector('[aria-pressed=true]');if(!s){body.last
 function change(k,n){cart[k]=(cart[k]||0)+n;if(!cart[k])delete cart[k];save();bag()}
 function bag(){let keys=Object.keys(cart),total=money(keys.reduce((n,k)=>n+prices[k[0]]*cart[k],0))
 let message='Olá! Gostaria de confirmar a disponibilidade destas peças da Erika Amaral e o valor do frete.\n'+keys.map(k=>cart[k]+' × '+names[k[0]]+' ('+k.slice(1)+') — '+money(cart[k]*prices[k[0]])).join('\n')+'\nSubtotal '+total
-show('Minha sacola',keys.length?keys.map(k=>`<div class="item">${photo(k[0])}<span>${names[k[0]]} · ${k.slice(1)}<br>${money(prices[k[0]]*cart[k])}<br><button aria-label="Diminuir" onclick="change('${k}',-1)">−</button>${cart[k]}<button aria-label="Aumentar" onclick="change('${k}',1)">+</button></span></div>`).join('')+`<p>Subtotal · ${total}</p><p>Escolha o contato da loja no WhatsApp para consultar estoque e frete.</p><a style="display:block;text-align:center;padding:14px" class="solid" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(message)}">Compartilhar pelo WhatsApp</a><button class="item" id="copy">Copiar pedido</button>`:'Sua sacola está vazia.<button class="solid" onclick="dlg.close();filterBy(-1);$(\'#catalogo\').scrollIntoView()">Ver catálogo</button>')
+show('Minha sacola',keys.length?keys.map(k=>`<div class="item">${photo(k[0])}<span>${names[k[0]]} · ${k.slice(1)}<br>${money(prices[k[0]]*cart[k])}<br><button aria-label="Diminuir" onclick="change('${k}',-1)">−</button>${cart[k]}<button aria-label="Aumentar" onclick="change('${k}',1)">+</button></span></div>`).join('')+`<p>Subtotal · ${total}</p><button id="pedido" class="solid">Simular pedido no WhatsApp</button><button class="item" id="copy">Copiar pedido</button>`:'Sua sacola está vazia.<button class="solid" onclick="dlg.close();filterBy(-1);$(\'#catalogo\').scrollIntoView()">Ver catálogo</button>')
+if(keys.length)$('#pedido').onclick=()=>chat('pedido',message)
 if(keys.length)$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(message);$('#copy').textContent='Pedido copiado'}catch{show('Resumo do pedido','<textarea style="width:100%" rows="9"></textarea>');$('textarea').value=message;$('textarea').select()}}}
 dlg.onclick=e=>{if(e.target===dlg&&e.clientX<dlg.getBoundingClientRect().left)dlg.close()}
 save();filterBy(-1)
+
+function chat(topic,summary){
+  const options={
+    visita:['Onde fica a loja?',document.querySelector('address').innerText+'\nEste endereço é fictício.'],
+    tamanho:['Como escolher o tamanho?', 'Escolha uma peça no catálogo e selecione P, M, G ou GG antes de adicionar à sacola.'],
+    pedido:[summary,'Aqui você receberia a confirmação de estoque e frete. Nenhum pedido foi enviado.']
+  }
+  show('WhatsApp','<p class="demo">Conversa de exemplo · Nenhuma mensagem será enviada.</p><p class="bubble">Oi! Aqui é a equipe Erika Amaral. Como posso ajudar?</p>')
+  if(topic){
+    options[topic].forEach((text,index)=>{
+      const p=document.createElement('p')
+      p.className=index?'bubble':'bubble mine'
+      p.textContent=text
+      body.append(p)
+    })
+  }
+  for(const [label,action] of [['Localização',()=>chat('visita')],['Tamanhos',()=>chat('tamanho')],['Minha sacola',bag]]){
+    const b=document.createElement('button')
+    b.className='item'
+    b.textContent=label
+    b.onclick=action
+    body.append(b)
+  }
+}
